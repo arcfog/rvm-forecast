@@ -14,9 +14,13 @@ HORIZON = timedelta(minutes=30)
 
 def load(db, folder):
     manifest = json.loads((folder / "manifest.json").read_text())
-    if manifest["schema_version"] != 1:
+    version = manifest["schema_version"]
+    if version not in (1, 2):
         raise ValueError("Unsupported schema")
-    for table in ("status", "readings", "lifecycle"):
+    tables = ["status", "readings", "lifecycle"]
+    if version == 2:
+        tables.append("metadata")
+    for table in tables:
         name = table + ".parquet"
         path = folder / name
         with path.open("rb") as source:
