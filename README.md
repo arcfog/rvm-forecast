@@ -17,7 +17,7 @@ The demo creates a fresh directory and refuses to overwrite one.
 
 ## Train on the Singapore dataset
 
-Sign in to Hugging Face and acknowledge the **non-commercial use only** restriction to access [ArcFog/rvm-forecast-2026](https://huggingface.co/datasets/ArcFog/rvm-forecast-2026).
+Dataset related can be found at: [ArcFog/rvm-forecast-2026](https://huggingface.co/datasets/ArcFog/rvm-forecast-2026).
 
 Download `readings.parquet`, `status.parquet`, `lifecycle.parquet`, `metadata.parquet` and `manifest.json` into `data/release`. The trainer checks all four Parquet checksums before training. Keep data and outputs outside version control.
 
